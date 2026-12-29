@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - PEMTECH Portal Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card wide">
+    <header>
+      <h1>Welcome, {{ username }} ({{ role }})</h1>
+      <nav>
+        {% if role == 'staff' %}<a href="/admin">Admin</a>{% endif %}
+        <a href="/logout">Logout</a>
+      </nav>
+    </header>
+    <h2>Your Invoices</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Item</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for inv in invoices %}
+        <tr>
+          <td>{{ inv.id }}</td>
+          <td>{{ inv.item }}</td>
+          <td>${{ "%.2f"|format(inv.amount) }}</td>
+          <td>{{ inv.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
